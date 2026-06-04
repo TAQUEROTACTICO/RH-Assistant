@@ -1,0 +1,12 @@
+{
+  "name": "RH Assistant",
+  "short_name": "RH Assistant",
+  "description": "Pendientes RH desde Outlook 365 hacia Google Calendar",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef2ff",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

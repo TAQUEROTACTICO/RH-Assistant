@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Provider {
+  MICROSOFT
+  GOOGLE
+}
+
+enum TaskStatus {
+  OPEN
+  DONE
+}
+
+enum TaskCategory {
+  CAPACITACION
+  REPORTE
+  FECHA_LIMITE
+  OTRO
+}
+
+model Integration {
+  id           String   @id @default(cuid())
+  provider     Provider @unique
+  accessToken  String
+  refreshToken String
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Task {
+  id            String       @id @default(cuid())
+  title         String
+  description   String?
+  category      TaskCategory @default(OTRO)
+  status        TaskStatus   @default(OPEN)
+  dueDate       DateTime
+  sourceEmailId String       @unique
+  sourceFrom    String?
+  sourceSubject String
+  googleEventId String?
+  reminderSent  Boolean      @default(false)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@index([dueDate])
+  @@index([status])
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
